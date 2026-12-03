@@ -1,0 +1,100 @@
+{
+  "uid": "warehouse",
+  "title": "Smart Warehouse",
+  "schemaVersion": 40,
+  "timezone": "utc",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Отставание по партициям",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "consumer_lag{job=\"lag-monitor\"}",
+          "legendFormat": "партиция {{partition}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Событий в секунду",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(events_processed_total{job=\"consumer\"}[1m])) or vector(0)",
+          "legendFormat": "событий/с"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Ошибки записи в Cassandra",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "cassandra_write_errors_total{job=\"consumer\"}",
+          "legendFormat": "ошибки записи"
+        }
+      ]
+    }
+  ]
+}

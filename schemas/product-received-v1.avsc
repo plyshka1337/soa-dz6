@@ -1,0 +1,13 @@
+{
+  "type": "record",
+  "name": "ProductReceived",
+  "namespace": "warehouse",
+  "fields": [
+    {"name": "event_id", "type": {"type": "string", "logicalType": "uuid"}},
+    {"name": "event_type", "type": {"type": "enum", "name": "ReceiptType", "symbols": ["PRODUCT_RECEIVED"]}},
+    {"name": "timestamp", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "product_id", "type": "string"},
+    {"name": "zone_id", "type": "string"},
+    {"name": "quantity", "type": "int"}
+  ]
+}

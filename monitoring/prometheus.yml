@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  - job_name: consumer
+    static_configs:
+      - targets: ["consumer:8000"]
+
+  - job_name: lag-monitor
+    static_configs:
+      - targets: ["lag-monitor:8000"]

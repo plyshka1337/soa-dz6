@@ -1,0 +1,8 @@
+groups:
+  - name: warehouse
+    rules:
+      - alert: WarehouseConsumerLag
+        expr: consumer_lag{job="lag-monitor"} > 5
+        for: 10s
+        annotations:
+          summary: "Consumer отстаёт больше чем на 5 событий"
